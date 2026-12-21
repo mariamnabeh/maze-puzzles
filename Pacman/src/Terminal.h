@@ -15,7 +15,7 @@
   #include <csignal>
 #endif
 
-enum class Key { None, Up, Down, Left, Right, Quit, Hint, Bot, Theme, Pause, Other };
+enum class Key { None, Up, Down, Left, Right, Quit, Pause, Other };
 
 class Terminal {
 public:
@@ -84,8 +84,7 @@ private:
         switch (std::tolower(c)) {
             case 'w': return Key::Up;    case 's': return Key::Down;
             case 'a': return Key::Left;  case 'd': return Key::Right;
-            case 'q': return Key::Quit;  case 'h': return Key::Hint;
-            case 'b': return Key::Bot;   case 't': return Key::Theme;
+            case 'q': return Key::Quit;
             case ' ': case 'p': return Key::Pause;
         }
         return Key::Other;
