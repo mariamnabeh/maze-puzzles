@@ -1,27 +1,34 @@
 #include <iostream>
 #include "Game.h"
+#include "Generator.h"
 using namespace std;
 
 int main() {
-    Board b(3);
-    b.setNumber({0, 0}, 1);
-    b.setNumber({1, 2}, 2);
-    b.setNumber({2, 2}, 3);
-    b.addWall({0, 0}, {1, 0});
+    int level = 1;
 
-    Game game(b);
-    char key;
+    while (true) {
+        Board b = generateLevel(5, 5);
+        Game game(b);
+        char key;
 
-    while (!game.isWin()) {
+        cout << "\n=== Level " << level << " ===\n";
+
+        while (!game.isWin()) {
+            game.print();
+            cout << "w/a/s/d move, u undo, q quit: ";
+            cin >> key;
+
+            if (!cin || key == 'q') return 0;
+
+            if (key == 'u') {
+                game.undo();
+            } else if (!game.move(key)) {
+                cout << "Invalid move!\n";
+            }
+        }
+
         game.print();
-        cout << "w/a/s/d move, u undo, q quit: ";
-        cin >> key;
-
-        if (!cin || key == 'q') return 0;
-        if (key == 'u') game.undo();
-        else if (!game.move(key)) cout << "Invalid move!\n";
+        cout << "You win! Next level...\n";
+        level++;
     }
-
-    game.print();
-    cout << "You win!\n";
 }
