@@ -34,3 +34,44 @@ int Board::getNumber(Cell c) const {
 
 
 
+
+int Board::getSize() const {
+    return size;
+}
+
+void Board::print() const {
+    for (int r = 0; r < size; r++) {
+   
+        for (int c = 0; c < size; c++) {
+            if (numbers[r][c] == 0) {
+                cout << " .";
+            } else if (numbers[r][c] < 10) {
+                cout << " " << numbers[r][c];
+            } else {
+                cout << numbers[r][c];
+            }
+
+            if (wallRight[r][c]) {
+                cout << " |";
+            } else {
+                cout << "  ";
+            }
+        }
+        cout << "\n";
+
+    
+        for (int c = 0; c < size; c++) {
+            if (wallDown[r][c]) {
+                cout << "--  ";
+            } else {
+                cout << "    ";
+            }
+        }
+        cout << "\n";
+    }
+}
+
+
+
+
+
